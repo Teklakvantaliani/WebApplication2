@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Tekla Kvantaliani is a software developer building thoughtful web experiences with Angular, TypeScript, C#, and ASP.NET Core.">
+  <title>Tekla Kvantaliani — Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --panel: #10131b;
+      --panel-raised: #141823;
+      --text: #f0f2f6;
+      --muted: #9a9eae;
+      --line: rgba(255, 255, 255, .09);
+      --accent: #b6a1ff;
+      --mint: #a9e4d1;
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 4%, rgba(119, 90, 201, .16), transparent 35rem),
+        radial-gradient(ellipse at 4% 48%, rgba(69, 132, 122, .07), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 400 16px/1.65 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--mint);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+
+    .header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .055);
+      background: rgba(9, 11, 16, .78);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; font: 600 1rem var(--font-display); letter-spacing: -.03em; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(182, 161, 255, .35);
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(182, 161, 255, .2), rgba(169, 228, 209, .07));
+      color: var(--accent);
+      font-size: .85rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #b2b4c0; font-size: .88rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { padding: 9px 15px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); }
+
+    .hero { min-height: 620px; display: grid; align-items: center; padding: 96px 0 106px; }
+    .hero-inner { max-width: 800px; }
+    .availability { margin-bottom: 27px; }
+    .availability .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border: 1px solid rgba(169, 228, 209, .16);
+      border-radius: 100px;
+      background: rgba(169, 228, 209, .055);
+      color: #c5eadd;
+      font-size: .78rem;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #91ddbd; box-shadow: 0 0 12px rgba(145, 221, 189, .7); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 810px;
+      margin-bottom: 22px;
+      font: 500 clamp(3.2rem, 8vw, 6.4rem)/.99 var(--font-display);
+      letter-spacing: -.075em;
+    }
+    h1 span {
+      background: linear-gradient(100deg, #c2b1ff 6%, #e6dfff 54%, #9fdbc9 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy { max-width: 580px; margin-bottom: 33px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #ddd4ff; color: #171322; }
+    .button-primary:hover { background: #eee9ff; }
+    .button-secondary { border-color: var(--line); color: #e4e3ec; }
+    .button-secondary:hover { border-color: rgba(182, 161, 255, .5); background: rgba(182, 161, 255, .06); }
+    .arrow { font-size: 1rem; transition: transform .2s ease; }
+    .button:hover .arrow { transform: translateX(3px); }
+
+    .section { padding: 96px 0; border-top: 1px solid rgba(255, 255, 255, .06); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    h2 { margin: 14px 0 0; font: 500 clamp(2.2rem, 5vw, 3.4rem)/1.08 var(--font-display); letter-spacing: -.06em; }
+    .section-intro { max-width: 420px; margin: 0 0 4px; color: var(--muted); font-size: .94rem; }
+
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: center; }
+    .about-copy { max-width: 570px; color: var(--muted); }
+    .about-copy p { margin: 20px 0 0; }
+    .about-copy strong { color: #e7e5ef; font-weight: 500; }
+    .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .principle {
+      min-height: 112px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    }
+    .principle-number { display: block; margin-bottom: 12px; color: var(--accent); font: 600 .78rem var(--font-display); }
+    .principle-label { color: #d7d6df; font-size: .87rem; font-weight: 500; }
+
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-group {
+      min-height: 195px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      transition: border-color .25s ease, transform .25s ease;
+    }
+    .skill-group:hover { transform: translateY(-4px); border-color: rgba(182, 161, 255, .3); }
+    .skill-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border: 1px solid rgba(182, 161, 255, .16);
+      border-radius: 11px;
+      background: rgba(182, 161, 255, .07);
+      color: var(--accent);
+    }
+    .skill-group h3 { margin-bottom: 8px; font: 600 1rem var(--font-display); }
+    .skill-group p { margin-bottom: 0; color: var(--muted); font-size: .84rem; line-height: 1.7; }
+    .skill-list { margin-top: 12px; color: #d7d4e0; font-size: .8rem; }
+
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(16, 19, 27, .88);
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(182, 161, 255, .32); box-shadow: 0 20px 50px rgba(0,0,0,.24); }
+    .project-art {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 50% 100%, rgba(117, 93, 186, .18), transparent 65%), #0d1017;
+    }
+    .project-art.api-art { background: radial-gradient(ellipse at 50% 100%, rgba(76, 148, 127, .17), transparent 65%), #0d1017; }
+    .browser-window {
+      width: 78%;
+      max-width: 390px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      background: #11151e;
+      box-shadow: 0 22px 60px rgba(0,0,0,.42);
+      transform: perspective(800px) rotateX(5deg) rotateY(-7deg);
+      transition: transform .4s ease;
+    }
+    .project-card:hover .browser-window { transform: perspective(800px) rotateX(0) rotateY(0) scale(1.025); }
+    .browser-bar { height: 24px; display: flex; align-items: center; gap: 4px; padding: 0 9px; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .browser-bar i { width: 5px; height: 5px; border-radius: 50%; background: #494b58; }
+    .browser-content { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px; }
+    .mock-label { grid-column: 1/-1; margin-bottom: 3px; color: #a19cb2; font-size: 7px; letter-spacing: .14em; text-transform: uppercase; }
+    .mock-heading { grid-column: 1/-1; margin-bottom: 7px; color: #edeaf5; font: 600 16px var(--font-display); letter-spacing: -.05em; }
+    .mock-card { min-height: 46px; padding: 8px; border: 1px solid rgba(255,255,255,.08); border-radius: 5px; background: rgba(255,255,255,.025); }
+    .mock-line { width: 56%; height: 3px; margin-bottom: 6px; border-radius: 4px; background: rgba(182,161,255,.55); }
+    .mock-line.small { width: 78%; height: 2px; background: rgba(255,255,255,.14); }
+    .code-preview {
+      width: 76%;
+      max-width: 360px;
+      padding: 17px 20px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 10px;
+      background: rgba(14, 18, 24, .93);
+      box-shadow: 0 22px 60px rgba(0,0,0,.35);
+      transform: perspective(800px) rotateX(5deg) rotateY(7deg);
+      transition: transform .4s ease;
+      font: 500 clamp(.62rem, 1.4vw, .78rem)/1.8 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .project-card:hover .code-preview { transform: perspective(800px) rotateX(0) rotateY(0) scale(1.025); }
+    .code-muted { color: #737c8c; }
+    .code-key { color: #a7d9c6; }
+    .code-value { color: #d6bdff; }
+    .project-body { padding: 23px 24px 24px; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .project-top h3 { margin: 0; font: 600 1.2rem var(--font-display); letter-spacing: -.03em; }
+    .project-link { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: #cfcae0; transition: background .2s ease, color .2s ease; }
+    .project-link:hover { background: rgba(182, 161, 255, .12); color: var(--accent); }
+    .project-body > p { min-height: 50px; margin: 12px 0 18px; color: var(--muted); font-size: .88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { padding: 5px 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; background: rgba(255,255,255,.025); color: #c8c6d1; font-size: .7rem; }
+    .project-note { margin: 23px 0 0; color: #858999; font-size: .8rem; }
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 42px;
+      border: 1px solid rgba(182, 161, 255, .18);
+      border-radius: 17px;
+      background: radial-gradient(ellipse at 90% 50%, rgba(127, 105, 202, .17), transparent 52%), linear-gradient(120deg, #11141c, #11131b);
+    }
+    .contact-panel h2 { max-width: 560px; margin: 13px 0 10px; font-size: clamp(2rem, 4vw, 3rem); }
+    .contact-panel p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .footer { padding: 27px 0; border-top: 1px solid rgba(255,255,255,.06); color: #858999; font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer a { color: #c8c4d4; transition: color .2s ease; }
+    .footer a:hover { color: var(--accent); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 17px; font-size: .8rem; }
+      .nav-links a:nth-child(1) { display: none; }
+      .nav-cta { padding: 8px 11px; }
+      .hero { min-height: 560px; padding: 75px 0 82px; }
+      .section { padding: 74px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .section-intro { max-width: 520px; }
+      .contact-panel { align-items: start; flex-direction: column; padding: 30px; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand { font-size: .91rem; }
+      .brand-mark { width: 29px; height: 29px; }
+      .nav-links { gap: 12px; font-size: .76rem; }
+      .nav-links a:nth-child(2) { display: none; }
+      h1 { font-size: clamp(3.1rem, 16vw, 4.7rem); }
+      .hero-copy { font-size: .97rem; }
+      .skills, .projects { grid-template-columns: 1fr; }
+      .skill-group { min-height: 0; }
+      .project-art { height: 205px; }
+      .project-body > p { min-height: 0; }
+      .principles { gap: 9px; }
+      .principle { min-height: 100px; padding: 15px; }
+      .contact-panel { padding: 25px 22px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Tekla Kvantaliani home">
+        <span class="brand-mark">tk</span>
+        <span>Tekla Kvantaliani</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-inner">
+        <div class="availability"><span class="status"><span class="status-dot"></span> Software developer · Open to opportunities</span></div>
+        <p class="eyebrow">Hello, I'm Tekla</p>
+        <h1>Building thoughtful<br><span>digital experiences.</span></h1>
+        <p class="hero-copy">I’m a developer who enjoys turning complex problems into clear, reliable web applications. I work across the stack, from polished interfaces to dependable backend services.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">Explore my work <span class="arrow" aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="https://github.com/Teklakvantaliani" target="_blank" rel="noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid reveal">
+        <div class="about-copy">
+          <p class="eyebrow">A little about me</p>
+          <h2>Curiosity meets<br>craftsmanship.</h2>
+          <p>I enjoy working at the intersection of <strong>thoughtful design and solid engineering</strong>. My toolkit spans modern frontend development and the .NET ecosystem, giving me the flexibility to take an idea from interface to API.</p>
+          <p>I value clean, maintainable code, learning by building, and the small details that make a product feel intuitive.</p>
+        </div>
+        <div class="principles" aria-label="What I value">
+          <div class="principle"><span class="principle-number">01</span><span class="principle-label">Clear, usable interfaces</span></div>
+          <div class="principle"><span class="principle-number">02</span><span class="principle-label">Reliable engineering</span></div>
+          <div class="principle"><span class="principle-number">03</span><span class="principle-label">Continuous learning</span></div>
+          <div class="principle"><span class="principle-number">04</span><span class="principle-label">Purposeful details</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap reveal">
+        <div class="section-heading">
+          <div><p class="eyebrow">My toolkit</p><h2>Skills & technologies</h2></div>
+          <p class="section-intro">The tools I use to build responsive web experiences and the systems behind them.</p>
+        </div>
+        <div class="skills">
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Frontend</h3><p>Responsive, accessible interfaces with a focus on clarity and feel.</p><div class="skill-list">HTML · CSS · JavaScript · TypeScript</div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m8 10 4 2 4-2M12 12v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3>Frontend framework</h3><p>Structured component-driven development for maintainable applications.</p><div class="skill-list">Angular</div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5.5" rx="8" ry="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 5.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6M4 11.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3>Data</h3><p>Working with relational data and writing clear, practical queries.</p><div class="skill-list">SQL · MySQL</div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8 10 2 2-2 2m4 0h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Backend</h3><p>Building APIs and server-side applications in the .NET ecosystem.</p><div class="skill-list">C# · ASP.NET Core</div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h8M8 12h5M8 15h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3>Web fundamentals</h3><p>Strong foundations for thoughtful, dependable browser experiences.</p><div class="skill-list">Semantic HTML · Modern CSS</div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 19 19 5M7 5h12v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Always growing</h3><p>Exploring new approaches and improving through hands-on projects.</p><div class="skill-list">Build · Learn · Refine</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap reveal">
+        <div class="section-heading">
+          <div><p class="eyebrow">Selected work</p><h2>Projects</h2></div>
+          <p class="section-intro">A look at what I’m building. Each project is an opportunity to learn, solve a problem, and sweat the details.</p>
+        </div>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-art api-art" aria-hidden="true">
+              <div class="code-preview">
+                <div><span class="code-muted">GET</span> <span class="code-key">/WeatherForecast</span></div>
+                <div class="code-muted">{</div>
+                <div>&nbsp;&nbsp;<span class="code-key">"date"</span>: <span class="code-value">"2026-04-21"</span>,</div>
+                <div>&nbsp;&nbsp;<span class="code-key">"temperatureC"</span>: <span class="code-value">18</span>,</div>
+                <div>&nbsp;&nbsp;<span class="code-key">"summary"</span>: <span class="code-value">"Mild"</span></div>
+                <div class="code-muted">}</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Weather Forecast API</h3>
+                <a class="project-link" href="https://github.com/Teklakvantaliani/WebApplication2" target="_blank" rel="noreferrer" aria-label="View Weather Forecast API on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6m-.5-5.5L11 13M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <p>A lightweight ASP.NET Core API that serves sample forecast data through a clean, straightforward endpoint.</p>
+              <div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">REST API</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true">
+              <div class="browser-window">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-content">
+                  <div class="mock-label">Developer portfolio</div>
+                  <div class="mock-heading">Thoughtful digital<br>experiences.</div>
+                  <div class="mock-card"><div class="mock-line"></div><div class="mock-line small"></div></div>
+                  <div class="mock-card"><div class="mock-line"></div><div class="mock-line small"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Personal Portfolio</h3>
+                <a class="project-link" href="https://github.com/Teklakvantaliani/WebApplication2" target="_blank" rel="noreferrer" aria-label="View Personal Portfolio source on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6m-.5-5.5L11 13M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <p>A responsive portfolio built to bring my skills and work together in one polished, easy-to-explore place.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="project-note">More projects will find their way here as I keep building.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap reveal">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Let’s build something<br>meaningful.</h2>
+            <p>Interested in working together? I’d love to hear what you’re building.</p>
+          </div>
+          <a class="button button-primary" href="https://github.com/Teklakvantaliani" target="_blank" rel="noreferrer">Connect on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Tekla Kvantaliani. Built with care.</span>
+      <a href="https://github.com/Teklakvantaliani" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((section) => revealObserver.observe(section));
+  </script>
+</body>
+</html>
